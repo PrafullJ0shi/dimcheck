@@ -8,7 +8,7 @@ vectors, dividing subtracts, raising to a power scales. Scale factors (km agains
 kg) are ignored, because they do not change dimensions.
 
 Derived units known to the parser: Hz, N, J, W, Pa, C, V, Ω (`ohm`), F, H, T, Wb, S, L, eV,
-rad, sr, plus km, cm, mm, g, min, h. There are 60 quantity names (`force`, `capacitance`,
+rad, sr, plus km, cm, mm, g, min, h. There are 62 quantity names (`force`, `capacitance`,
 `planck constant` ...) that map to units.
 
 ## Parsing
