@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dimcheck: is your physics equation dimensionally consistent?</title>
+<meta name="description" content="Type an equation, say what each symbol is, and see the SI units of every term. The term that does not fit is marked.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>dimcheck</h1>
+    <p class="muted">Type an equation and say what each symbol is. dimcheck works out the SI units of every term and marks any term that cannot be added, any side that does not match, and any sine, log or exponent whose argument is not dimensionless.</p>
+  </header>
+
+  <label for="eq">Equation</label>
+  <input id="eq" spellcheck="false" autocomplete="off" value="s = u*t + (1/2)*a*t">
+  <p class="muted small">Use <code>*</code> <code>/</code> <code>^</code> <code>+</code> <code>-</code>, brackets, numbers and functions like <code>sqrt</code>, <code>sin</code>, <code>exp</code>, <code>ln</code>.</p>
+
+  <div class="examples">Examples:
+    <button type="button" data-eq="s = u*t + (1/2)*a*t" data-defs='{"s":"displacement","u":"velocity","a":"acceleration","t":"time"}'>motion (with a mistake)</button>
+    <button type="button" data-eq="T = 2*pi*sqrt(L/g)" data-defs='{"T":"period","pi":"1","L":"length","g":"acceleration"}'>pendulum</button>
+    <button type="button" data-eq="V = V0*exp(-t/(R*C))" data-defs='{"V":"voltage","V0":"voltage","t":"time","R":"resistance","C":"capacitance"}'>RC circuit</button>
+    <button type="button" data-eq="x = A*sin(t)" data-defs='{"x":"m","A":"m","t":"s"}'>bad sine</button>
+  </div>
+
+  <h2>Symbols</h2>
+  <p class="muted small">A unit (<code>m/s^2</code>, <code>kg*m^2</code>, <code>J/(mol*K)</code>) or a quantity name (<code>force</code>, <code>capacitance</code>). Use <code>1</code> for pure numbers like π.</p>
+  <table id="defs"><thead><tr><th>Symbol</th><th>Unit or quantity</th><th>SI units</th></tr></thead><tbody></tbody></table>
+  <datalist id="quantities"></datalist>
+
+  <section id="result" aria-live="polite">
+    <p id="verdict" class="verdict"></p>
+    <div id="sides"></div>
+    <ul id="problems"></ul>
+  </section>
+
+  <section class="limits">
+    <h2>What it cannot tell you</h2>
+    <p>A consistent equation can still be wrong. dimcheck cannot see a missing ½, a wrong sign, or 2π where there should be π. In the <a href="https://github.com/PrafullJ0shi/dimcheck/blob/main/docs/RESULTS.md">50-formula test</a> it caught 118 of 132 unit mistakes and none of the 50 number-factor mistakes.</p>
+  </section>
+  <footer><a href="https://github.com/PrafullJ0shi/dimcheck">Source on GitHub</a> · MIT licence · runs in your browser, nothing is sent anywhere</footer>
+</main>
+<script src="dimcheck.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
