@@ -27,7 +27,7 @@ test("a wrong sum is found and the odd term named", () => {
   const sum = r.problems.find((p) => p.kind === "sum");
   assert.ok(sum);
   assert.deepStrictEqual(sum.odd, [1]);
-  assert.strictEqual(sum.terms[1].text, "a * t ^ 2");
+  assert.strictEqual(sum.terms[1].text, "a*t^2");
 });
 
 test("mismatched sides", () => {

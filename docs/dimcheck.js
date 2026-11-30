@@ -54,10 +54,11 @@
         if (/^\s*$/.test(src.slice(i))) break;
         throw new SyntaxError("I could not read the text starting at \"" + src.slice(i).trim().slice(0, 12) + "\"");
       }
+      var s0 = i + m[0].length - m[0].trimStart().length;
       i = re.lastIndex;
-      if (m[1] !== undefined) out.push({ t: "num", v: parseFloat(m[1]) });
-      else if (m[2] !== undefined) out.push({ t: "id", v: m[2] });
-      else out.push({ t: "op", v: m[3] === "**" ? "^" : m[3] === "·" || m[3] === "×" ? "*" : m[3] });
+      if (m[1] !== undefined) out.push({ t: "num", v: parseFloat(m[1]), s: s0, e: i });
+      else if (m[2] !== undefined) out.push({ t: "id", v: m[2], s: s0, e: i });
+      else out.push({ t: "op", v: m[3] === "**" ? "^" : m[3] === "·" || m[3] === "×" ? "*" : m[3], s: s0, e: i });
     }
     return out;
   }
@@ -70,7 +71,7 @@
     function peek() { return toks[p]; }
     function take(v) { var t = toks[p]; if (t && t.t === "op" && t.v === v) { p++; return true; } return false; }
     function need(v) { if (!take(v)) throw new SyntaxError("expected \"" + v + "\""); }
-    function text(a, b) { return toks.slice(a, b).map(function (t) { return t.t === "num" ? String(t.v) : t.v; }).join(" "); }
+    function text(a, b) { return b > a ? src.slice(toks[a].s, toks[b - 1].e) : ""; }
     function sum() {
       var start = p, terms = [{ sign: "+", node: term(), start: start, end: p }];
       while (peek() && peek().t === "op" && (peek().v === "+" || peek().v === "-")) {

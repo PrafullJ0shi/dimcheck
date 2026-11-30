@@ -45,7 +45,9 @@
         li.appendChild(el("span", "These terms cannot be added or subtracted, because their units differ:"));
         var ul = el("ul", null, "terms");
         p.terms.forEach(function (t, i) {
-          ul.appendChild(el("li", t.text + "   " + D.format(t.dim), p.odd.indexOf(i) >= 0 ? "odd" : ""));
+          var li2 = el("li"), ex = el("span", t.text, p.odd.indexOf(i) >= 0 ? "odd" : "");
+          li2.appendChild(ex); li2.appendChild(el("span", "   " + D.format(t.dim), "unit"));
+          ul.appendChild(li2);
         });
         li.appendChild(ul);
       } else if (p.kind === "sides") {

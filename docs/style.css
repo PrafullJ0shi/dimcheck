@@ -26,6 +26,7 @@ td:first-child { width:16%; } td:last-child { width:34%; color:var(--muted); }
 #problems li { margin:10px 0; }
 .terms { list-style:none; padding:0; margin:6px 0 0; }
 .terms li { margin:2px 0 !important; font-family:"JetBrains Mono", monospace; font-size:15px; }
+.terms .unit { color:var(--muted); }
 .terms .odd { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
 .limits p { margin-top:4px; }
 footer { margin-top:40px; font-size:14px; color:var(--muted); border-top:1px solid var(--rule); padding-top:16px; }
