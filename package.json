@@ -1,0 +1,15 @@
+{
+  "name": "dimcheck",
+  "version": "0.1.0",
+  "description": "Check whether a physics equation is dimensionally consistent, term by term. Runs in the browser.",
+  "license": "MIT",
+  "author": "Prafull Joshi <prafulljoshi92@gmail.com>",
+  "main": "docs/dimcheck.js",
+  "bin": { "dimcheck": "scripts/cli.js" },
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "corpus": "node tests/corpus.js",
+    "start": "node scripts/serve.js"
+  },
+  "engines": { "node": ">=18" }
+}
