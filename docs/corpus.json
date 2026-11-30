@@ -1,0 +1,23 @@
+{
+  "formulas": 50,
+  "consistent": 50,
+  "wrongly_flagged": [],
+  "mistakes": {
+    "power": {
+      "made": 42,
+      "caught": 39
+    },
+    "dropped": {
+      "made": 45,
+      "caught": 42
+    },
+    "divide": {
+      "made": 45,
+      "caught": 37
+    },
+    "factor": {
+      "made": 50,
+      "caught": 0
+    }
+  }
+}
