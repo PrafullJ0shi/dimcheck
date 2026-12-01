@@ -137,7 +137,7 @@ Full list: [docs/ROADMAP.md](docs/ROADMAP.md).
 ## Limits
 
 - It cannot catch wrong numbers such as a missing ½ (0 of 50 caught); no dimension check can.
-- It missed 14 of 132 deliberate unit mistakes, mostly where the wrong form still has matching units.
+- It missed 14 of 132 deliberate unit mistakes, all involving symbols that are dimensionless anyway (π, a number of turns, a refractive index).
 - Quantity names cover common physics; unusual quantities need a unit typed in.
 
 ## Credits
