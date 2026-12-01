@@ -10,7 +10,10 @@
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-2D4E9B">
   <img alt="Tests: 12 passed" src="https://img.shields.io/badge/node%20--test-12%20passed-2D4E9B">
   <a href="docs/RESULTS.md"><img alt="Unit mistakes caught: 118 of 132" src="https://img.shields.io/badge/unit%20mistakes%20caught-118%2F132-2D4E9B"></a>
+  <img alt="Runs offline in the browser" src="https://img.shields.io/badge/runs-offline%20in%20the%20browser-2D4E9B">
 </p>
+
+# dimcheck: a dimensional analysis checker for physics and engineering equations, with SI units for every term
 
 **dimcheck** checks whether a physics or engineering equation is dimensionally consistent.
 Type the equation, say what each symbol is (a unit like `m/s^2` or a name like
@@ -89,12 +92,23 @@ Each symbol becomes a vector of exponents over the seven SI base units. A small 
 the equation, multiplying, dividing and raising those vectors, and checks every sum, every
 side, every function argument and every exponent. Details: [docs/METHOD.md](docs/METHOD.md).
 
+```mermaid
+flowchart LR
+  E["equation text"] --> P["parser"]
+  S["symbol → unit or<br/>quantity name"] --> V["SI exponent vectors<br/>(7 base units)"]
+  P --> C["check every sum, side,<br/>function argument, exponent"]
+  V --> C
+  C --> R["SI units per term,<br/>mismatched term marked"]
+```
+
 ## Tests
 
 ```bash
 npm test         # 12 unit tests
 npm run corpus   # the 50-formula corpus and mistake rates in docs/RESULTS.md
 ```
+
+Result on 1 December 2026: `npm test` 12 passed, 0 failed.
 
 ## Project layout
 
@@ -111,6 +125,20 @@ tests/                      node:test suite and corpus benchmark
 
 [Method](docs/METHOD.md) · [Results](docs/RESULTS.md) · [Roadmap](docs/ROADMAP.md) ·
 [Changelog](CHANGELOG.md) · [Design notes](DESIGN.md)
+
+## Roadmap
+
+- A numeric spot check that catches some factor mistakes when a reference formula is given.
+- Unit conversion, such as "120 km/h in m/s".
+- Paste a formula from LaTeX.
+
+Full list: [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Limits
+
+- It cannot catch wrong numbers such as a missing ½ (0 of 50 caught); no dimension check can.
+- It missed 14 of 132 deliberate unit mistakes, mostly where the wrong form still has matching units.
+- Quantity names cover common physics; unusual quantities need a unit typed in.
 
 ## Credits
 
